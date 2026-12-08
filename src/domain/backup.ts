@@ -6,7 +6,7 @@ export interface BackupData {
   profile: { profile: Profile | null; weights: WeightEntry[] };
   programs: { programs: Program[]; activeProgramId: string | null; customExercises: Exercise[] };
   history: { sessions: Session[] };
-  food: { logs: Record<string, FoodEntry[]>; customFoods: Food[]; favorites: string[]; recents: Food[]; savedMeals: SavedMeal[] };
+  food: { logs: Record<string, FoodEntry[]>; customFoods: Food[]; favorites: Food[]; recents: Food[]; savedMeals: SavedMeal[] };
 }
 
 export function makeBackup(data: BackupData, now: Date = new Date()): string {

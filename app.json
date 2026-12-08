@@ -52,7 +52,6 @@
       "expo-sharing"
     ],
     "experiments": {
-      "typedRoutes": true,
       "reactCompiler": true
     }
   }

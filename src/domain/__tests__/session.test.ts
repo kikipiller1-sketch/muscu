@@ -73,3 +73,17 @@ test('restRemaining counts down from the end timestamp', () => {
 test('library is usable for every block exercise', () => {
   expect(EXERCISES.find((e) => e.id === 'presse-cuisses')).toBeDefined();
 });
+
+import { setWeight } from '../session';
+
+test('setWeight also updates following undone sets that had the same weight', () => {
+  let s = base();
+  s = updateSet(s, 1, 0, { weight: 40 });
+  s = updateSet(s, 1, 1, { weight: 40 });
+  s = updateSet(s, 1, 2, { weight: 35 });
+  s = toggleSet(s, 1, 0);
+  const t = setWeight(s, 1, 0, 45);
+  expect(t.exercises[1].sets.map((x) => x.weight)).toEqual([45, 45, 35]);
+  const u = setWeight(t, 1, 1, 50);
+  expect(u.exercises[1].sets.map((x) => x.weight)).toEqual([45, 50, 35]);
+});

@@ -94,3 +94,12 @@ export function restRemaining(restEndsAt: number | undefined | null, now: number
   if (!restEndsAt) return 0;
   return Math.max(0, Math.ceil((restEndsAt - now) / 1000));
 }
+
+/** Change la charge d'une série et des séries suivantes non faites qui avaient la même charge. */
+export function setWeight(s: Session, exIdx: number, setIdx: number, weight: number): Session {
+  const old = s.exercises[exIdx]?.sets[setIdx]?.weight;
+  return mapExercise(s, exIdx, (e) => ({
+    ...e,
+    sets: e.sets.map((x, j) => (j === setIdx || (j > setIdx && !x.done && x.weight === old) ? { ...x, weight } : x)),
+  }));
+}
