@@ -1,0 +1,21 @@
+import { EXERCISES, findExercise, MUSCLE_LABEL } from '../exercises';
+import type { Exercise, Muscle } from '../types';
+
+test('library has about 80 exercises with unique ids', () => {
+  expect(EXERCISES.length).toBeGreaterThanOrEqual(75);
+  expect(EXERCISES.length).toBeLessThanOrEqual(90);
+  expect(new Set(EXERCISES.map((e) => e.id)).size).toBe(EXERCISES.length);
+});
+
+test('every muscle group has exercises', () => {
+  for (const m of Object.keys(MUSCLE_LABEL) as Muscle[]) {
+    expect(EXERCISES.some((e) => e.muscle === m)).toBe(true);
+  }
+});
+
+test('findExercise looks in library then custom list', () => {
+  expect(findExercise('squat')?.name).toBe('Squat (barre)');
+  const custom: Exercise = { id: 'perso-1', name: 'Mon exo', muscle: 'dos', equipment: 'machine', compound: false, custom: true };
+  expect(findExercise('perso-1', [custom])?.name).toBe('Mon exo');
+  expect(findExercise('inconnu')).toBeUndefined();
+});
