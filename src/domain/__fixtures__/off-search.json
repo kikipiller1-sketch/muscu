@@ -1,0 +1,57 @@
+{
+ "hits": [
+  {
+   "code": "0056800664812",
+   "brands": [
+    "xx:danone",
+    "xx:Oikos"
+   ],
+   "serving_quantity": 175.0,
+   "nutriments": {
+    "energy-kcal_100g": 57.1428571428571,
+    "energy-kj_100g": 242.857142857143,
+    "fat_100g": 0.0,
+    "carbohydrates_100g": 4.57142857142857,
+    "proteins_100g": 9.71428571428571
+   },
+   "product_name": "Oikos Yogourt Grec Nature",
+   "product_name_fr": "Oikos Yogourt Grec Nature",
+   "_score": 14.40016
+  },
+  {
+   "code": "01984811",
+   "brands": [
+    "xx:migros-bio"
+   ],
+   "serving_quantity": 180.0,
+   "nutriments": {
+    "energy-kcal_100g": 76.0,
+    "energy-kj_100g": 320.0,
+    "fat_100g": 4.0,
+    "carbohydrates_100g": 6.0,
+    "proteins_100g": 4.0
+   },
+   "product_name": "Nature yogourt",
+   "product_name_fr": "Nature yogourt",
+   "_score": 13.443469
+  },
+  {
+   "code": "0629025410443",
+   "brands": [
+    "xx:iögo"
+   ],
+   "serving_quantity": 175.0,
+   "nutriments": {
+    "energy-kcal_100g": 74.2857142857143,
+    "energy-kj_100g": 310.857142857143,
+    "fat_100g": 4.0,
+    "carbohydrates_100g": 3.42857142857143,
+    "proteins_100g": 6.28571428571429
+   },
+   "product_name": "Yogourt nature",
+   "product_name_fr": "Yogourt nature",
+   "_score": 13.443469
+  }
+ ],
+ "count": 101
+}
