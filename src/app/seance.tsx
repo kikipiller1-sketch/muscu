@@ -77,7 +77,8 @@ export default function LiveSession() {
       <ScrollView
         contentContainerStyle={{ padding: SPACE.l, paddingBottom: insets.bottom + (restEndsAt ? 200 : 60) }}
         keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag">
+        keyboardDismissMode="on-drag"
+        automaticallyAdjustKeyboardInsets>
         {session.exercises.map((e, i) => (
           <ExerciseCard key={e.id} ex={e} index={i} />
         ))}

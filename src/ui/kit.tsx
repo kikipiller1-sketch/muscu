@@ -76,6 +76,8 @@ export function Screen({
       style={{ backgroundColor: c.bg }}
       contentContainerStyle={[styles.screen, pad]}
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="interactive"
+      automaticallyAdjustKeyboardInsets
       contentInsetAdjustmentBehavior="automatic">
       {head}
       {children}
