@@ -35,7 +35,7 @@ export default function Today() {
   return (
     <Screen
       tab
-      title="Aujourd'hui"
+      title="Aujourd’hui"
       subtitle={`${WEEKDAYS[now.getDay()]} ${now.getDate()} ${MONTHS[now.getMonth()]}`}
       right={
         <Pressable onPress={() => router.push('/profil')} accessibilityLabel="Profil et réglages" hitSlop={12} style={{ paddingBottom: 6 }}>
@@ -65,7 +65,7 @@ export default function Today() {
       ) : (
         <View style={[styles.hero, { backgroundColor: c.surface }]}>
           <Text style={[styles.heroTitle, { color: c.ink }]}>Pas encore de programme</Text>
-          <Muted style={{ marginBottom: SPACE.l }}>Réponds à trois questions et l'appli te propose un programme que tu pourras modifier.</Muted>
+          <Muted style={{ marginBottom: SPACE.l }}>Réponds à trois questions et l’appli te propose un programme que tu pourras modifier.</Muted>
           <Button label="Proposer un programme" big onPress={() => router.push('/generer')} />
           <Button label="Séance libre" kind="plain" onPress={() => beginSession(null, null)} style={{ marginTop: SPACE.s }} />
         </View>

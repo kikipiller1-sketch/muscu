@@ -40,7 +40,7 @@ export default function ProgramEditor() {
   return (
     <Screen title={program.name} subtitle={[program.goal ? GOAL_LABEL[program.goal] : 'Programme perso', program.id === activeId ? 'programme suivi' : null].filter(Boolean).join(' · ')}>
       <Stack.Screen options={{ title: '' }} />
-      <Section title="Jours, dans l'ordre de la rotation">
+      <Section title="Jours, dans l’ordre de la rotation">
         {program.days.length === 0 ? (
           <Empty title="Aucun jour" text="Ajoute un jour puis ses exercices." />
         ) : (
@@ -62,7 +62,7 @@ export default function ProgramEditor() {
         )}
       </Section>
       <Muted style={{ marginTop: -SPACE.m, marginBottom: SPACE.xl, paddingHorizontal: SPACE.xs }}>
-        Après une séance, l'appli te propose le jour suivant. Appui long sur un jour pour le démarrer tout de suite.
+        Après une séance, l’appli te propose le jour suivant. Appui long sur un jour pour le démarrer tout de suite.
       </Muted>
       <View style={{ gap: SPACE.s }}>
         <Button label="Ajouter un jour" kind="secondary" onPress={() => update(program.id, addDay)} />

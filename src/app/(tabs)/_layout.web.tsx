@@ -11,7 +11,7 @@ export default function WebTabs() {
       <TabList asChild>
         <Bar>
           <TabTrigger name="index" href="/" asChild>
-            <TabButton>Aujourd'hui</TabButton>
+            <TabButton>Aujourd’hui</TabButton>
           </TabTrigger>
           <TabTrigger name="programme" href="/programme" asChild>
             <TabButton>Programme</TabButton>

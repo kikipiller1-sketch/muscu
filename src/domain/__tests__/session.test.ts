@@ -1,6 +1,6 @@
 import { EXERCISES, findExercise } from '../exercises';
 import {
-  addExercise, addSet, finishSession, removeExercise, replaceExercise, restRemaining, startSession, toggleSet, updateSet,
+  addExercise, addSet, finishSession, removeExercise, replaceExercise, restRemaining, setWeight, startSession, toggleSet, updateSet,
 } from '../session';
 import type { Block, Session } from '../types';
 
@@ -73,8 +73,6 @@ test('restRemaining counts down from the end timestamp', () => {
 test('library is usable for every block exercise', () => {
   expect(EXERCISES.find((e) => e.id === 'presse-cuisses')).toBeDefined();
 });
-
-import { setWeight } from '../session';
 
 test('setWeight also updates following undone sets that had the same weight', () => {
   let s = base();

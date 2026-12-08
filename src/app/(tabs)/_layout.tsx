@@ -9,7 +9,7 @@ export default function TabsLayout() {
   return (
     <NativeTabs tintColor={tint}>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Aujourd'hui</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Aujourd’hui</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'calendar', selected: 'calendar' }} />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="programme">

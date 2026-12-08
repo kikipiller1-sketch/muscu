@@ -24,6 +24,8 @@ const light = {
   redText: '#B81D31',
   greenText: '#23804A',
   onBlue: '#FFFFFF',
+  /** Couleur des courbes (validée contre la surface). */
+  chart: '#1E5AA8',
 };
 
 const dark: typeof light = {
@@ -37,6 +39,7 @@ const dark: typeof light = {
   redText: '#F0697A',
   greenText: '#5CC78A',
   onBlue: '#FFFFFF',
+  chart: '#6A98DD',
 };
 
 export type Palette = typeof light & typeof PLATE & { scheme: 'light' | 'dark' };

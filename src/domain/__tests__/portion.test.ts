@@ -1,4 +1,4 @@
-import { lastPortion } from '../foodLog';
+import { lastPortion, mealForHour } from '../foodLog';
 import type { Food, FoodEntry } from '../types';
 
 const food = (key: string, servingG?: number): Food => ({ key, name: key, per100: { kcal: 1, protein: 1, carbs: 1, fat: 1 }, source: 'custom', servingG });
@@ -13,8 +13,6 @@ test('lastPortion falls back to the serving size, then 100 g', () => {
   expect(lastPortion({}, food('c', 30))).toBe(30);
   expect(lastPortion({}, food('d'))).toBe(100);
 });
-
-import { mealForHour } from '../foodLog';
 
 test('mealForHour picks the meal by time of day', () => {
   expect([7, 12, 16, 19, 23].map(mealForHour)).toEqual(['petit-dejeuner', 'diner', 'collations', 'souper', 'collations']);
