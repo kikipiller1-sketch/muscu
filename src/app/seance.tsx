@@ -144,7 +144,7 @@ function ExerciseCard({ ex, index }: { ex: SessionExercise; index: number }) {
       </View>
       {ex.sets.map((set, j) => (
         <View key={j} style={[styles.setRow, set.done && { opacity: 0.85 }]}>
-          <Num size={22} color={c.muted} style={styles.colIdx}>
+          <Num size={22} color={c.muted} style={{ width: 44 }}>
             {j + 1}
           </Num>
           <NumberInput label={`Charge série ${j + 1}`} value={set.weight} width={84} onChange={(w) => edit((s) => setWeight(s, index, j, w))} />

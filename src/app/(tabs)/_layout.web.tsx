@@ -7,7 +7,7 @@ import { SPACE, useColors } from '@/ui/theme';
 export default function WebTabs() {
   return (
     <Tabs>
-      <TabSlot style={{ height: '100%' }} />
+      <TabSlot style={{ flex: 1 }} />
       <TabList asChild>
         <Bar>
           <TabTrigger name="index" href="/" asChild>

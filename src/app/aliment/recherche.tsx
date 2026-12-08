@@ -148,7 +148,7 @@ export default function FoodSearch() {
                 options={[
                   { value: 'recents' as Tab, label: 'Récents' },
                   { value: 'favoris' as Tab, label: 'Favoris' },
-                  { value: 'perso' as Tab, label: 'Mes aliments' },
+                  { value: 'perso' as Tab, label: 'Perso' },
                   { value: 'repas' as Tab, label: 'Repas' },
                 ]}
                 value={tab}

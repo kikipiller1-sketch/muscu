@@ -1,4 +1,4 @@
-import { EXERCISES, findExercise, MUSCLE_LABEL } from '../exercises';
+import { EXERCISES, findExercise, MUSCLE_LABEL, normalize } from '../exercises';
 import type { Exercise, Muscle } from '../types';
 
 test('library has about 80 exercises with unique ids', () => {
@@ -18,4 +18,16 @@ test('findExercise looks in library then custom list', () => {
   const custom: Exercise = { id: 'perso-1', name: 'Mon exo', muscle: 'dos', equipment: 'machine', compound: false, custom: true };
   expect(findExercise('perso-1', [custom])?.name).toBe('Mon exo');
   expect(findExercise('inconnu')).toBeUndefined();
+});
+
+test('normalize removes French accents without relying on String.normalize', () => {
+  const original = String.prototype.normalize;
+  // Simule un moteur sans normalize()
+  (String.prototype as unknown as { normalize: undefined }).normalize = undefined;
+  try {
+    expect(normalize('  Développé ÉLÉVATIONS Œuf à la crème, façon île ')).toBe('developpe elevations oeuf a la creme, facon ile');
+  } finally {
+    // eslint-disable-next-line no-extend-native -- on remet la fonction d'origine
+    String.prototype.normalize = original;
+  }
 });

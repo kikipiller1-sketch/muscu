@@ -129,7 +129,15 @@ export function findExercise(id: string, custom: Exercise[] = []): Exercise | un
   return BY_ID.get(id) ?? custom.find((e) => e.id === id);
 }
 
-/** Recherche sans accents ni majuscules. */
+const ACCENTS: Record<string, string> = {
+  à: 'a', â: 'a', ä: 'a', á: 'a', ç: 'c', é: 'e', è: 'e', ê: 'e', ë: 'e', î: 'i', ï: 'i', í: 'i',
+  ô: 'o', ö: 'o', ó: 'o', ù: 'u', û: 'u', ü: 'u', ú: 'u', ÿ: 'y', ñ: 'n', œ: 'oe', æ: 'ae',
+};
+
+/** Recherche sans accents ni majuscules (sans dépendre de String.normalize). */
 export function normalize(text: string): string {
-  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  return text
+    .toLowerCase()
+    .replace(/[àâäáçéèêëîïíôöóùûüúÿñœæ]/g, (ch) => ACCENTS[ch] ?? ch)
+    .trim();
 }
