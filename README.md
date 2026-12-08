@@ -1,56 +1,48 @@
-# Welcome to your Expo app 👋
+# Muscu
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ton appli de salle : programme, séance en direct avec chrono de repos, repas (scan et Open Food Facts) et progrès. Toutes les données restent sur ton iPhone.
 
-## Get started
+## L’essayer sur ton iPhone (gratuit)
 
-1. Install dependencies
+Il te faut ton iPhone et ton ordinateur sur le même Wi-Fi.
 
-   ```bash
+1. **Sur l’iPhone** : installe **Expo Go** depuis l’App Store.
+2. **Sur l’ordinateur** : installe **Node.js** version LTS depuis https://nodejs.org (prends la version recommandée).
+3. Décompresse `muscu.zip`, puis ouvre un terminal **dans le dossier `muscu`** :
+   - Windows : clic droit dans le dossier → « Ouvrir dans le Terminal ».
+   - Mac : clic droit sur le dossier → « Nouveau terminal au dossier ».
+4. Tape une seule fois (2 à 3 minutes) :
+   ```
    npm install
    ```
-
-2. Start the app
-
-   ```bash
+5. Puis, à chaque fois que tu veux lancer l’appli :
+   ```
    npx expo start
    ```
+6. Un QR code s’affiche. Scanne-le avec l’appareil photo de l’iPhone : l’appli s’ouvre dans Expo Go.
+7. La première fois, accepte les **notifications** (fin du repos, même écran verrouillé) et la **caméra** (scan des codes-barres).
 
-In the output, you'll find options to open the app in a
+Si le QR code ne marche pas (Wi-Fi d’école ou d’entreprise), lance plutôt `npx expo start --tunnel` et accepte l’installation proposée.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Important : à la salle
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Avec Expo Go, l’appli est chargée **depuis ton ordinateur**. Il doit rester allumé et sur le même réseau. C’est parfait pour essayer, pas pour la salle.
 
-## Get a fresh project
+Pour l’avoir comme une vraie appli sur l’iPhone, utilisable partout sans ordinateur, il faut la « construire » :
 
-When you're ready, run:
+- **Compte Apple Developer** (environ 99 $ par an) : on la construit en ligne avec `npx eas-cli build -p ios`, puis tu l’installes avec TestFlight. C’est aussi la voie pour la publier sur l’App Store plus tard.
+- **Sans payer** : il faut un **Mac** avec Xcode, et réinstaller l’appli tous les 7 jours.
 
-```bash
-npm run reset-project
-```
+## Où sont les choses
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+- `src/domain/` : toutes les règles (programmes types, progression des charges, calories, statistiques). Testées.
+- `src/app/` : les écrans (un fichier par écran).
+- `src/store/` : les données enregistrées sur le téléphone.
+- `npm test` lance les 76 tests, `npx tsc --noEmit` vérifie le code.
 
-### Other setup steps
+## Bon à savoir
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Sauvegarde** : Profil (icône en haut de « Aujourd’hui ») → Exporter une sauvegarde. Fais-le de temps en temps.
+- **Objectif calorique** : calcul indicatif (Mifflin-St Jeor), modifiable à la main, jamais sous ton métabolisme de base. Ce n’est pas un avis médical.
+- **Hausse de charge** : quand toutes tes séries prévues ont atteint le haut de la fourchette de répétitions, l’appli propose +2,5 kg (+5 kg aux squats et soulevés de terre à la barre, +2 kg aux haltères).
+- **Données alimentaires** : Open Food Facts, licence ODbL. La recherche en ligne est limitée à 10 par minute.
