@@ -17,23 +17,44 @@ export interface PlanLike {
   repsMax: number;
 }
 
-/** Dernières séries réellement faites pour cet exercice (séance terminée la plus récente). */
+/**
+ * Dernières séries réellement faites pour cet exercice (séance terminée la plus récente).
+ * Les semaines légères sont ignorées, sauf s'il n'y a rien d'autre.
+ */
 export function lastDoneSets(exerciseId: string, history: Session[]): SetLog[] | undefined {
-  let best: { at: number; sets: SetLog[] } | undefined;
+  let normal: { at: number; sets: SetLog[] } | undefined;
+  let light: { at: number; sets: SetLog[] } | undefined;
   for (const s of history) {
-    if (s.endedAt === undefined || (best && s.endedAt <= best.at)) continue;
-    const done = s.exercises.filter((e) => e.exerciseId === exerciseId).flatMap((e) => e.sets.filter((x) => x.done));
-    if (done.length > 0) best = { at: s.endedAt, sets: done };
+    if (s.endedAt === undefined) continue;
+    for (const isLight of [false, true]) {
+      const current = isLight ? light : normal;
+      if (current && s.endedAt <= current.at) continue;
+      const done = s.exercises
+        .filter((e) => e.exerciseId === exerciseId && !!e.light === isLight)
+        .flatMap((e) => e.sets.filter((x) => x.done));
+      if (done.length === 0) continue;
+      if (isLight) light = { at: s.endedAt, sets: done };
+      else normal = { at: s.endedAt, sets: done };
+    }
   }
-  return best?.sets;
+  return (normal ?? light)?.sets;
 }
 
 /** Séries préremplies pour la prochaine séance, avec suggestion de hausse de charge. */
-export function plannedSets(plan: PlanLike, ex: Exercise, history: Session[]): { sets: SetLog[]; increase: number } {
+export function plannedSets(plan: PlanLike, ex: Exercise, history: Session[], factor = 1): { sets: SetLog[]; increase: number } {
   const count = Math.max(1, plan.sets);
   const last = lastDoneSets(plan.exerciseId, history);
   if (!last) {
     return { sets: Array.from({ length: count }, () => ({ weight: 0, reps: plan.repsMin, done: false })), increase: 0 };
+  }
+  if (factor < 1) {
+    return {
+      sets: Array.from({ length: count }, (_, i) => {
+        const src = last[Math.min(i, last.length - 1)];
+        return { weight: Math.round(src.weight * factor * 2) / 2, reps: src.reps, done: false };
+      }),
+      increase: 0,
+    };
   }
   const topWeight = Math.max(...last.map((s) => s.weight));
   const allTop = last.length >= count && last.slice(0, count).every((s) => s.reps >= plan.repsMax);

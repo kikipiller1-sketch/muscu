@@ -65,6 +65,8 @@ export interface SessionExercise {
   sets: SetLog[];
   /** Hausse de charge suggérée (kg) par rapport à la dernière fois. */
   increase?: number;
+  /** Prévu pendant une semaine légère (charges −10 %). */
+  light?: boolean;
 }
 
 export interface Session {
@@ -130,4 +132,10 @@ export interface WeightEntry {
   /** Jour au format AAAA-MM-JJ. */
   day: string;
   kg: number;
+}
+
+/** Semaine légère : charges préremplies −10 % jusqu'à `until`. `'*'` = tous les exercices. */
+export interface LightWeek {
+  exerciseId: string;
+  until: number;
 }
