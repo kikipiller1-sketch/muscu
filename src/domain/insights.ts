@@ -58,7 +58,9 @@ function stagnation(input: InsightInput, normal: Finished[]): Insight[] {
     if (h.length < 4 || now - h[h.length - 1].date > 21 * DAY) continue;
     const before = Math.max(...h.slice(0, -3).map((p) => p.bestE1rm));
     const recent = Math.max(...h.slice(-3).map((p) => p.bestE1rm));
-    if (before <= 0 || recent > before) continue;
+    // Une charge plus lourde qu'avant compte comme un progrès (après une hausse, les répétitions repartent du bas).
+    const heavier = Math.max(...h.slice(-3).map((p) => p.bestWeight)) > Math.max(...h.slice(0, -3).map((p) => p.bestWeight));
+    if (before <= 0 || recent > before || heavier) continue;
     const name = exerciseName(id, input, normal);
     out.push({
       id: `stagnation:${id}`,

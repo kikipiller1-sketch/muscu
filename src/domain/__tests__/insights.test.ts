@@ -62,6 +62,12 @@ describe('stagnation', () => {
     expect(has(base({ sessions: [40, 35, 30, 25].map((d) => sess(d, [['squat', 100, 5]])) }), 'stagnation')).toBe(false);
   });
 
+  test('a normal weight increase (reps restart low) is not stagnation', () => {
+    const sets: [number, number][] = [[60, 9], [60, 10], [62.5, 6], [62.5, 7], [62.5, 8]];
+    const sessions = sets.map(([wt, r], i) => sess(15 - 3 * i, [['squat', wt, r]]));
+    expect(has(base({ sessions }), 'stagnation')).toBe(false);
+  });
+
   test('stays quiet during a light week for that exercise', () => {
     expect(has(base({ sessions: flat, lightWeeks: [{ exerciseId: 'squat', until: NOW.getTime() + DAY }] }), 'stagnation')).toBe(false);
   });

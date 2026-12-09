@@ -10,13 +10,14 @@ import { useFood } from '@/store/food';
 import { useHistory } from '@/store/history';
 import { useProfile } from '@/store/profile';
 import { usePrograms } from '@/store/programs';
+import { useInsightsStore } from '@/store/insights';
 import { useHydrated } from '@/store/storage';
 import { useColors } from '@/ui/theme';
 
 void SplashScreen.preventAutoHideAsync();
 configureNotifications();
 
-const STORES = [useProfile, usePrograms, useHistory, useActive, useFood];
+const STORES = [useProfile, usePrograms, useHistory, useActive, useFood, useInsightsStore];
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({ BarlowCondensed_600SemiBold, BarlowCondensed_700Bold });

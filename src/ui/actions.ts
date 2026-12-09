@@ -1,9 +1,11 @@
 import { router } from 'expo-router';
 
+import { lightFactor } from '@/domain/lightWeek';
 import { startSession } from '@/domain/session';
 import type { Program, ProgramDay } from '@/domain/types';
 import { useActive } from '@/store/active';
 import { useHistory } from '@/store/history';
+import { useInsightsStore } from '@/store/insights';
 import { usePrograms } from '@/store/programs';
 import { confirm } from './dialogs';
 
@@ -27,6 +29,7 @@ export async function beginSession(program: Program | null, day: ProgramDay | nu
     now: Date.now(),
     programId: program?.id,
     dayId: day?.id,
+    light: (id) => lightFactor(useInsightsStore.getState().lightWeeks, id, Date.now()),
   });
   active.start(session);
   router.push('/seance');

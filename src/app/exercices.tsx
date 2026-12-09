@@ -2,24 +2,40 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { EQUIPMENT_LABEL, EXERCISES, MUSCLE_LABEL, normalize } from '@/domain/exercises';
+import { EQUIPMENT_LABEL, EXERCISES, findExercise, MUSCLE_LABEL, normalize } from '@/domain/exercises';
+import { swapExercise } from '@/domain/insights';
+import { lightFactor } from '@/domain/lightWeek';
 import { addBlock, updateBlock } from '@/domain/programEdit';
 import { addExercise, replaceExercise } from '@/domain/session';
 import type { Exercise, Muscle } from '@/domain/types';
 import { useActive } from '@/store/active';
 import { useHistory } from '@/store/history';
+import { useInsightsStore } from '@/store/insights';
 import { usePrograms } from '@/store/programs';
 import { Button } from '@/ui/kit';
 import { RADIUS, SPACE, useColors } from '@/ui/theme';
 
-type Params = { mode: 'day' | 'day-replace' | 'session' | 'session-replace'; programId?: string; dayId?: string; blockId?: string; exIdx?: string };
+type Params = {
+  mode: 'day' | 'day-replace' | 'session' | 'session-replace' | 'swap';
+  programId?: string;
+  dayId?: string;
+  blockId?: string;
+  exIdx?: string;
+  exerciseId?: string;
+};
+
+/** Facteur de charge du moment (semaine légère en cours ou non). */
+function currentLightFactor(exerciseId: string): number {
+  return lightFactor(useInsightsStore.getState().lightWeeks, exerciseId, Date.now());
+}
 
 export default function ExercisePicker() {
   const c = useColors();
   const params = useLocalSearchParams<Params>();
   const custom = usePrograms((s) => s.customExercises);
   const [query, setQuery] = useState('');
-  const [muscle, setMuscle] = useState<Muscle | null>(null);
+  const swapping = params.mode === 'swap' && params.exerciseId ? findExercise(params.exerciseId, custom) : undefined;
+  const [muscle, setMuscle] = useState<Muscle | null>(swapping?.muscle ?? null);
 
   const list = useMemo(() => {
     const q = normalize(query);
@@ -30,15 +46,19 @@ export default function ExercisePicker() {
 
   const pick = (ex: Exercise) => {
     const history = useHistory.getState().sessions;
+    const factor = currentLightFactor(ex.id);
     const { programId, dayId, blockId } = params;
     if (params.mode === 'day' && programId && dayId) {
       usePrograms.getState().update(programId, (p) => addBlock(p, dayId, ex.id, ex.compound));
     } else if (params.mode === 'day-replace' && programId && dayId && blockId) {
       usePrograms.getState().update(programId, (p) => updateBlock(p, dayId, blockId, { exerciseId: ex.id }));
     } else if (params.mode === 'session') {
-      useActive.getState().edit((s) => addExercise(s, ex, history));
+      useActive.getState().edit((s) => addExercise(s, ex, history, factor));
     } else if (params.mode === 'session-replace' && params.exIdx !== undefined) {
-      useActive.getState().edit((s) => replaceExercise(s, Number(params.exIdx), ex, history));
+      useActive.getState().edit((s) => replaceExercise(s, Number(params.exIdx), ex, history, factor));
+    } else if (params.mode === 'swap' && params.exerciseId) {
+      const active = usePrograms.getState().activeProgramId;
+      if (active) usePrograms.getState().update(active, (p) => swapExercise(p, params.exerciseId!, ex.id));
     }
     router.back();
   };
@@ -46,6 +66,9 @@ export default function ExercisePicker() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <View style={{ padding: SPACE.l, paddingBottom: SPACE.s, gap: SPACE.m }}>
+        {swapping ? (
+          <Text style={{ color: c.muted, fontSize: 15 }}>Remplace « {swapping.name} » partout dans ton programme.</Text>
+        ) : null}
         <TextInput
           value={query}
           onChangeText={setQuery}

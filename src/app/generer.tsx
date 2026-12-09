@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -25,8 +25,12 @@ const SPLIT: Record<number, string> = {
 export default function Generer() {
   const c = useColors();
   const add = usePrograms((s) => s.add);
-  const [goal, setGoal] = useState<FitnessGoal>('muscle');
-  const [days, setDays] = useState(4);
+  const params = useLocalSearchParams<{ days?: string; goal?: string }>();
+  const [goal, setGoal] = useState<FitnessGoal>(GOALS.some((g) => g.value === params.goal) ? (params.goal as FitnessGoal) : 'muscle');
+  const [days, setDays] = useState(() => {
+    const d = Number(params.days);
+    return d >= 2 && d <= 6 ? d : 4;
+  });
   const [minutes, setMinutes] = useState<SessionMinutes>(60);
 
   const create = () => {

@@ -1,38 +1,55 @@
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { RADIUS, SPACE, useColors } from './theme';
 
-/** Petit message de confirmation en bas de l'écran. */
+export interface ToastAction {
+  label: string;
+  onPress: () => void;
+}
+
+/** Petit message de confirmation en bas de l'écran, avec un bouton facultatif (« Annuler »). */
 export function useToast() {
-  const [message, setMessage] = useState<string | null>(null);
+  const [state, setState] = useState<{ message: string; action?: ToastAction } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
-  const show = (m: string) => {
-    setMessage(m);
+  const show = (message: string, action?: ToastAction) => {
+    setState({ message, action });
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setMessage(null), 2200);
+    timer.current = setTimeout(() => setState(null), action ? 5000 : 2200);
   };
-  return { message, show };
+  const hide = () => setState(null);
+  return { message: state?.message ?? null, action: state?.action, show, hide };
 }
 
-export function Toast({ message }: { message: string | null }) {
+export function Toast({ message, action, onHide }: { message: string | null; action?: ToastAction; onHide?: () => void }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
   if (!message) return null;
   return (
-    <View pointerEvents="none" style={[styles.wrap, { bottom: insets.bottom + SPACE.l }]} accessibilityLiveRegion="polite">
+    <View pointerEvents="box-none" style={[styles.wrap, { bottom: insets.bottom + SPACE.l }]} accessibilityLiveRegion="polite">
       <View style={[styles.toast, { backgroundColor: c.ink }]}>
-        <Text style={{ color: c.bg, fontSize: 15, fontWeight: '600' }}>{message}</Text>
+        <Text style={{ color: c.bg, fontSize: 15, fontWeight: '600', flexShrink: 1 }}>{message}</Text>
+        {action ? (
+          <Pressable
+            onPress={() => {
+              action.onPress();
+              onHide?.();
+            }}
+            accessibilityRole="button"
+            hitSlop={10}>
+            <Text style={{ color: c.scheme === 'dark' ? c.blue : '#9CC0F2', fontSize: 15, fontWeight: '700' }}>{action.label}</Text>
+          </Pressable>
+        ) : null}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
-  toast: { paddingHorizontal: SPACE.l, paddingVertical: SPACE.m, borderRadius: RADIUS.pill },
+  wrap: { position: 'absolute', left: SPACE.l, right: SPACE.l, alignItems: 'center' },
+  toast: { flexDirection: 'row', alignItems: 'center', gap: SPACE.l, paddingHorizontal: SPACE.l, paddingVertical: SPACE.m, borderRadius: RADIUS.pill },
 });

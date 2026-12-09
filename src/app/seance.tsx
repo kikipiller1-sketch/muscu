@@ -134,6 +134,11 @@ function ExerciseCard({ ex, index }: { ex: SessionExercise; index: number }) {
           </Text>
         </View>
       ) : null}
+      {ex.light ? (
+        <View style={[styles.badge, { backgroundColor: c.fill }]}>
+          <Text style={[styles.badgeText, { color: c.ink }]}>Semaine légère : charges −10 % par rapport à la dernière fois</Text>
+        </View>
+      ) : null}
       {last ? <Muted style={{ marginBottom: SPACE.s }}>Dernière fois : {last.map((s) => `${formatNumber(s.weight)} × ${s.reps}`).join(', ')}</Muted> : null}
 
       <View style={styles.setHead}>
