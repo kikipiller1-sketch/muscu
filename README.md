@@ -38,10 +38,11 @@ Pour l’avoir comme une vraie appli sur l’iPhone, utilisable partout sans ord
 - `src/domain/` : toutes les règles (programmes types, progression des charges, calories, statistiques). Testées.
 - `src/app/` : les écrans (un fichier par écran).
 - `src/store/` : les données enregistrées sur le téléphone.
-- `npm test` lance les 76 tests, `npx tsc --noEmit` vérifie le code.
+- `npm test` lance les 106 tests, `npx tsc --noEmit` vérifie le code.
 
 ## Bon à savoir
 
+- **Bilan** : sur « Aujourd’hui » et « Progrès », l’appli repère un exercice qui stagne, la fatigue, un muscle oublié, un programme trop chargé, un poids qui ne suit pas ton objectif, des protéines trop basses ou un journal incomplet. Chaque conseil a un bouton (semaine légère, nouvel objectif calorique…), rien ne change sans toi et tout s’annule.
 - **Sauvegarde** : Profil (icône en haut de « Aujourd’hui ») → Exporter une sauvegarde. Fais-le de temps en temps.
 - **Objectif calorique** : calcul indicatif (Mifflin-St Jeor), modifiable à la main, jamais sous ton métabolisme de base. Ce n’est pas un avis médical.
 - **Hausse de charge** : quand toutes tes séries prévues ont atteint le haut de la fourchette de répétitions, l’appli propose +2,5 kg (+5 kg aux squats et soulevés de terre à la barre, +2 kg aux haltères).
