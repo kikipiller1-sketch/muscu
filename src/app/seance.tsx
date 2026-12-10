@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useKeepAwake } from 'expo-keep-awake';
 import { router } from 'expo-router';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, Vibration, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -102,13 +102,16 @@ function ExerciseCard({ ex, index }: { ex: SessionExercise; index: number }) {
   const last = lastDoneSets(ex.exerciseId, history);
   const allDone = ex.sets.length > 0 && ex.sets.every((x) => x.done);
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const replace = () => router.push({ pathname: '/exercices', params: { mode: 'session-replace', exIdx: String(index) } });
   const menu = async () => {
+    if (Platform.OS === 'web') return setMenuOpen((o) => !o);
     const i = await choose(ex.exerciseName, [
       { label: 'Remplacer l’exercice' },
       { label: 'Retirer la dernière série' },
       { label: 'Retirer l’exercice', destructive: true },
     ]);
-    if (i === 0) router.push({ pathname: '/exercices', params: { mode: 'session-replace', exIdx: String(index) } });
+    if (i === 0) replace();
     if (i === 1 && ex.sets.length > 0) edit((s) => removeSet(s, index, ex.sets.length - 1));
     if (i === 2) edit((s) => removeExercise(s, index));
   };
@@ -127,6 +130,18 @@ function ExerciseCard({ ex, index }: { ex: SessionExercise; index: number }) {
         </Pressable>
       </View>
 
+      {menuOpen ? (
+        <View style={styles.webMenu}>
+          <Button label="Remplacer" kind="secondary" onPress={() => (setMenuOpen(false), replace())} />
+          <Button
+            label="Retirer une série"
+            kind="secondary"
+            disabled={ex.sets.length === 0}
+            onPress={() => edit((s) => removeSet(s, index, ex.sets.length - 1))}
+          />
+          <Button label="Retirer l’exercice" kind="danger" onPress={() => (setMenuOpen(false), edit((s) => removeExercise(s, index)))} />
+        </View>
+      ) : null}
       {ex.increase ? (
         <View style={[styles.badge, { backgroundColor: c.red }]}>
           <Text style={styles.badgeText}>
@@ -236,6 +251,7 @@ const styles = StyleSheet.create({
   card: { borderRadius: RADIUS.group, padding: SPACE.l, marginBottom: SPACE.l },
   cardHead: { flexDirection: 'row', alignItems: 'flex-start', gap: SPACE.m, marginBottom: SPACE.s },
   exName: { fontSize: 18, fontWeight: '600', lineHeight: 23 },
+  webMenu: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s, marginBottom: SPACE.s },
   badge: { borderRadius: RADIUS.control, paddingHorizontal: SPACE.m, paddingVertical: SPACE.s, marginBottom: SPACE.s },
   badgeText: { color: '#fff', fontSize: 14, fontWeight: '600' },
   setHead: { flexDirection: 'row', alignItems: 'center', marginTop: SPACE.xs, marginBottom: SPACE.xs },

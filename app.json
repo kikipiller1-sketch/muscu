@@ -23,7 +23,11 @@
     },
     "web": {
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "name": "Muscu",
+      "shortName": "Muscu",
+      "themeColor": "#1E5AA8",
+      "backgroundColor": "#F3F4F1"
     },
     "plugins": [
       "expo-router",
@@ -52,7 +56,8 @@
       "expo-sharing"
     ],
     "experiments": {
-      "reactCompiler": true
+      "reactCompiler": true,
+      "baseUrl": "/muscu"
     }
   }
 }

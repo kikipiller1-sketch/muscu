@@ -3,6 +3,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 
 import { configureNotifications } from '@/services/restTimer';
 import { useActive } from '@/store/active';
@@ -16,6 +17,11 @@ import { useColors } from '@/ui/theme';
 
 void SplashScreen.preventAutoHideAsync();
 configureNotifications();
+
+// Sur le site : demander au navigateur de ne pas effacer les données de Muscu.
+if (Platform.OS === 'web' && typeof navigator !== 'undefined') {
+  void navigator.storage?.persist?.().catch(() => undefined);
+}
 
 const STORES = [useProfile, usePrograms, useHistory, useActive, useFood, useInsightsStore];
 

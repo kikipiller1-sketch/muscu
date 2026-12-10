@@ -1,3 +1,5 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import type { ComponentProps } from 'react';
 import { TabList, TabSlot, Tabs, TabTrigger, type TabListProps, type TabTriggerSlotProps } from 'expo-router/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -11,16 +13,16 @@ export default function WebTabs() {
       <TabList asChild>
         <Bar>
           <TabTrigger name="index" href="/" asChild>
-            <TabButton>Aujourd’hui</TabButton>
+            <TabButton icon="calendar-outline">Aujourd’hui</TabButton>
           </TabTrigger>
           <TabTrigger name="programme" href="/programme" asChild>
-            <TabButton>Programme</TabButton>
+            <TabButton icon="barbell-outline">Programme</TabButton>
           </TabTrigger>
           <TabTrigger name="repas" href="/repas" asChild>
-            <TabButton>Repas</TabButton>
+            <TabButton icon="restaurant-outline">Repas</TabButton>
           </TabTrigger>
           <TabTrigger name="progres" href="/progres" asChild>
-            <TabButton>Progrès</TabButton>
+            <TabButton icon="trending-up-outline">Progrès</TabButton>
           </TabTrigger>
         </Bar>
       </TabList>
@@ -33,16 +35,17 @@ function Bar(props: TabListProps) {
   return <View {...props} style={[styles.bar, { backgroundColor: c.surface, borderTopColor: c.line }]} />;
 }
 
-function TabButton({ children, isFocused, ref: _ref, ...props }: TabTriggerSlotProps) {
+function TabButton({ children, isFocused, icon, ref: _ref, ...props }: TabTriggerSlotProps & { icon: ComponentProps<typeof Ionicons>['name'] }) {
   const c = useColors();
   return (
     <Pressable {...props} style={styles.item}>
-      <Text style={{ color: isFocused ? c.blueText : c.muted, fontSize: 13, fontWeight: isFocused ? '700' : '500' }}>{children}</Text>
+      <Ionicons name={icon} size={22} color={isFocused ? c.blueText : c.muted} />
+      <Text style={{ color: isFocused ? c.blueText : c.muted, fontSize: 11, fontWeight: isFocused ? '700' : '500' }}>{children}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, paddingBottom: SPACE.s },
-  item: { flex: 1, alignItems: 'center', paddingVertical: SPACE.m },
+  item: { flex: 1, alignItems: 'center', paddingTop: SPACE.s, paddingBottom: SPACE.xs, gap: 2 },
 });

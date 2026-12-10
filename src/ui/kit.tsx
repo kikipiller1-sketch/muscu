@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { SymbolView } from 'expo-symbols';
 import type { ComponentProps, ReactNode } from 'react';
 import { useState } from 'react';
@@ -18,19 +19,44 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FONT, RADIUS, SPACE, useColors } from './theme';
 
 type SF = ComponentProps<typeof SymbolView>['name'];
+type Ion = ComponentProps<typeof Ionicons>['name'];
 
-/** Icône SF Symbols, avec un caractère de secours hors iOS. */
+/** Équivalent Ionicons de chaque symbole SF utilisé, pour le site (hors iOS). */
+const WEB_ICON: Record<string, Ion> = {
+  'barcode.viewfinder': 'scan-outline',
+  checkmark: 'checkmark',
+  'chevron.down': 'chevron-down',
+  'chevron.left': 'chevron-back',
+  'chevron.right': 'chevron-forward',
+  'ellipsis.circle': 'ellipsis-horizontal-circle',
+  plus: 'add',
+  'plus.circle.fill': 'add-circle',
+  xmark: 'close',
+  'battery.25': 'battery-half-outline',
+  scalemass: 'scale-outline',
+  'chart.line.flattrend.xyaxis': 'trending-up-outline',
+  'figure.strengthtraining.traditional': 'barbell-outline',
+  'fork.knife': 'restaurant-outline',
+  calendar: 'calendar-outline',
+  'square.and.pencil': 'create-outline',
+  'checkmark.circle.fill': 'checkmark-circle',
+  circle: 'ellipse-outline',
+  star: 'star-outline',
+  'star.fill': 'star',
+  'person.crop.circle': 'person-circle-outline',
+};
+
+/** Icône SF Symbols sur iPhone, Ionicons sur le site, caractère de secours sinon. */
 export function Icon({ name, size = 20, color, glyph }: { name: SF; size?: number; color?: string; glyph: string }) {
   const c = useColors();
   const tint = color ?? c.ink;
-  return (
-    <SymbolView
-      name={name}
-      size={size}
-      tintColor={tint}
-      fallback={<Text style={{ fontSize: size * 0.9, color: tint, lineHeight: size, textAlign: 'center', width: size }}>{glyph}</Text>}
-    />
+  const web = WEB_ICON[name as string];
+  const fallback = web ? (
+    <Ionicons name={web} size={size} color={tint} />
+  ) : (
+    <Text style={{ fontSize: size * 0.9, color: tint, lineHeight: size, textAlign: 'center', width: size }}>{glyph}</Text>
   );
+  return <SymbolView name={name} size={size} tintColor={tint} fallback={fallback} />;
 }
 
 export function Screen({

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Platform, Text, View } from 'react-native';
 
 import { dayKey } from '@/domain/dates';
 import { ACTIVITY, computeTargets, NUTRITION_GOAL } from '@/domain/nutrition';
@@ -106,7 +106,9 @@ export default function ProfileScreen() {
       <Section title="Sauvegarde" style={{ marginTop: SPACE.xxl }}>
         <View style={{ padding: SPACE.l, gap: SPACE.m }}>
           <Muted>
-            Tes données restent sur ce téléphone. Exporte une sauvegarde de temps en temps (dans Fichiers ou iCloud Drive) pour ne rien perdre si tu changes de téléphone.
+            {Platform.OS === 'web'
+              ? 'Sur le site, tes données restent dans ce navigateur, sur ce téléphone. Exporte une sauvegarde de temps en temps pour ne rien perdre si tu changes de téléphone ou de navigateur.'
+              : 'Tes données restent sur ce téléphone. Exporte une sauvegarde de temps en temps (dans Fichiers ou iCloud Drive) pour ne rien perdre si tu changes de téléphone.'}
           </Muted>
           <Button label="Exporter une sauvegarde" kind="secondary" onPress={() => void exportBackup().catch(() => inform('Export impossible', 'Réessaie dans un moment.'))} />
           <Button label="Restaurer une sauvegarde" kind="plain" onPress={restore} />
