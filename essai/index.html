@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muscu — essai d'animations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F4F1,#1A1C1E);--card:light-dark(#fff,#25282B);--ink:light-dark(#16181B,#F1F2EE);--muted:light-dark(#646970,#9BA1A7);--red:#D7263D;--gear:light-dark(#2A2D31,#C9CCD0);--bench:light-dark(#D9DBD5,#3A3E42)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 16px 48px}
+h1{font:700 40px/1.05 'Barlow Condensed',sans-serif;margin:0 0 4px}
+p.lead{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:16px}
+.card h2{font-size:18px;margin:8px 0 2px}
+.card small{color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:reduce){.note{display:block}}
+</style>
+</head>
+<body>
+<main>
+<h1>Essai d’animations</h1>
+<p class="lead">Trois exercices pour valider le style avant de faire les 80. Les mouvements tournent en boucle.</p>
+<div id="list"></div>
+</main>
+<script>
+{
+const L = { shin: 34, thigh: 36, torso: 46, neck: 6, upper: 25, fore: 23, foot: 12, head: 9 };
+const rad = (d) => (d * Math.PI) / 180;
+const dir = (a) => [Math.cos(rad(a)), Math.sin(rad(a))];
+const add = (p, a, len) => { const [dx, dy] = dir(a); return [p[0] + dx * len, p[1] + dy * len]; };
+
+// Angles : cheville→genou, genou→hanche, hanche→épaule, épaule→coude, coude→poignet, cheville→orteil, tête (depuis le cou).
+function solve(pose) {
+  let ankle, knee, hip;
+  if (pose.root === 'ankle') {
+    ankle = pose.at; knee = add(ankle, pose.shin, L.shin); hip = add(knee, pose.thigh, L.thigh);
+  } else {
+    hip = pose.at; knee = add(hip, pose.thigh + 180, L.thigh); ankle = add(knee, pose.shin + 180, L.shin);
+  }
+  const shoulder = add(hip, pose.torso, L.torso);
+  const neck = add(shoulder, pose.torso, L.neck);
+  const head = add(neck, pose.headA ?? pose.torso, L.head);
+  const elbow = add(shoulder, pose.upper, L.upper);
+  const wrist = add(elbow, pose.fore, L.fore);
+  const toe = add(ankle, pose.foot ?? 0, L.foot);
+  return { ankle, knee, hip, shoulder, neck, head, elbow, wrist, toe, torsoA: pose.torso };
+}
+
+const lerp = (a, b, t) => a + (b - a) * t;
+function mix(A, B, t) {
+  const out = { ...A };
+  for (const k of Object.keys(A)) {
+    if (typeof A[k] === 'number') out[k] = lerp(A[k], B[k], t);
+    else if (Array.isArray(A[k])) out[k] = [lerp(A[k][0], B[k][0], t), lerp(A[k][1], B[k][1], t)];
+  }
+  return out;
+}
+// Pause en bas et en haut, mouvement fluide entre les deux.
+function phase(t) {
+  const x = t % 1;
+  const s = (u) => u * u * (3 - 2 * u);
+  if (x < 0.12) return 0;
+  if (x < 0.5) return s((x - 0.12) / 0.38);
+  if (x < 0.62) return 1;
+  return 1 - s((x - 0.62) / 0.38);
+}
+
+const EX = [
+  {
+    name: 'Développé couché (barre)', info: 'Pectoraux · Barre',
+    scene: () => `<rect x="38" y="100" width="100" height="7" rx="3" fill="var(--bench)"/><rect x="58" y="107" width="6" height="43" fill="var(--bench)"/><rect x="114" y="107" width="6" height="43" fill="var(--bench)"/>`,
+    gear: (j) => plate(j.wrist, 12),
+    A: { root: 'hip', at: [112, 93], thigh: 220, shin: 270, torso: 180, headA: 182, upper: 12, fore: -90, foot: 0 },
+    B: { root: 'hip', at: [112, 93], thigh: 220, shin: 270, torso: 180, headA: 182, upper: -86, fore: -90, foot: 0 },
+  },
+  {
+    name: 'Squat (barre)', info: 'Quadriceps · Barre',
+    scene: () => '',
+    gear: (j) => plate(add(j.shoulder, (j.torsoA ?? -90) + 180 - 60, 4), 13),
+    A: { root: 'ankle', at: [92, 150], shin: -88, thigh: -91, torso: -86, headA: -82, upper: 139, fore: -56, foot: 0 },
+    B: { root: 'ankle', at: [92, 150], shin: -58, thigh: -178, torso: -52, headA: -36, upper: 172, fore: -22, foot: 0 },
+  },
+  {
+    name: 'Curl barre', info: 'Biceps · Barre',
+    scene: () => '',
+    gear: (j) => plate(j.wrist, 10),
+    A: { root: 'ankle', at: [86, 150], shin: -90, thigh: -90, torso: -90, headA: -88, upper: 86, fore: 80, foot: 0 },
+    B: { root: 'ankle', at: [86, 150], shin: -90, thigh: -90, torso: -92, headA: -88, upper: 84, fore: -58, foot: 0 },
+  },
+];
+
+function plate(c, r) {
+  return `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="var(--gear)"/><circle cx="${c[0]}" cy="${c[1]}" r="${r * 0.28}" fill="var(--card)"/>`;
+}
+const seg = (a, b, w, col) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+
+function figure(j) {
+  const red = 'var(--red)';
+  return [
+    seg(j.ankle, j.toe, 7, red), seg(j.knee, j.ankle, 10, red), seg(j.hip, j.knee, 12, red),
+    seg(j.hip, j.shoulder, 15, red), seg(j.shoulder, j.neck, 8, red),
+    `<circle cx="${j.head[0]}" cy="${j.head[1]}" r="${L.head}" fill="${red}"/>`,
+    // Le bras passe devant le corps : un liseré de la couleur du fond le détache.
+    seg(j.shoulder, j.elbow, 13, 'var(--card)'), seg(j.elbow, j.wrist, 12, 'var(--card)'),
+    seg(j.shoulder, j.elbow, 9, red), seg(j.elbow, j.wrist, 8, red),
+  ].join('');
+}
+
+const list = document.getElementById('list');
+list.innerHTML = EX.map((e, i) => `<div class="card"><svg viewBox="0 0 180 160" id="s${i}" role="img" aria-label="Animation : ${e.name}"></svg><h2>${e.name}</h2><small>${e.info}</small></div>`).join('');
+const svgs = EX.map((_, i) => document.getElementById(`s${i}`));
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const floor = `<line x1="10" y1="151" x2="170" y2="151" stroke="var(--bench)" stroke-width="2"/>`;
+
+const FIXED = parseFloat(new URLSearchParams(location.hash.slice(1)).get('t'));
+function draw(now) {
+  const fixed = !Number.isNaN(FIXED);
+  const t = fixed ? FIXED : reduce ? 0.55 : now / 2600;
+  EX.forEach((e, i) => {
+    const j = solve(mix(e.A, e.B, phase(t + (fixed ? 0 : i * 0.17))));
+    svgs[i].innerHTML = floor + e.scene(j) + figure(j) + e.gear(j);
+  });
+  if (!reduce && Number.isNaN(FIXED)) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
