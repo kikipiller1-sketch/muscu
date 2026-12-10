@@ -2,9 +2,8 @@ import { useColorScheme } from 'react-native';
 
 /**
  * Couleurs des disques de compétition (25 kg rouge, 20 kg bleu, 15 kg jaune, 10 kg vert).
- * Chaque couleur a un seul sens dans l'appli :
- * bleu = action principale et protéines, jaune = repos et glucides,
- * rouge = hausse de charge et lipides, vert = série faite.
+ * Rouge = couleur de l'appli (actions, onglet actif, silhouettes animées) et lipides,
+ * bleu = protéines, jaune = repos et glucides, vert = série faite.
  */
 export const PLATE = {
   red: '#D7263D',
@@ -20,12 +19,17 @@ const light = {
   line: '#D9DBD5',
   ink: '#16181B',
   muted: '#646970',
-  blueText: '#1E5AA8',
+  primary: '#D7263D',
+  primaryText: '#B81D31',
+  onPrimary: '#FFFFFF',
+  /** Fond teinté pour les messages (hausse de charge…), avec primaryText dessus. */
+  primaryTint: '#FBE4E7',
   redText: '#B81D31',
   greenText: '#23804A',
-  onBlue: '#FFFFFF',
   /** Couleur des courbes (validée contre la surface). */
-  chart: '#1E5AA8',
+  chart: '#D7263D',
+  /** Silhouettes animées : corps, membres du fond, charge, décor, câbles. */
+  anim: { body: '#D7263D', back: '#EFA0AA', gear: '#2A2D31', frame: '#D9DBD5', cable: '#9AA0A6' },
 };
 
 const dark: typeof light = {
@@ -35,11 +39,14 @@ const dark: typeof light = {
   line: '#383C40',
   ink: '#F1F2EE',
   muted: '#9BA1A7',
-  blueText: '#7FA9E6',
+  primary: '#D7263D',
+  primaryText: '#F0697A',
+  onPrimary: '#FFFFFF',
+  primaryTint: '#45222A',
   redText: '#F0697A',
   greenText: '#5CC78A',
-  onBlue: '#FFFFFF',
-  chart: '#6A98DD',
+  chart: '#F0697A',
+  anim: { body: '#E8475C', back: '#7A2A35', gear: '#C9CCD0', frame: '#3A3E42', cable: '#6E747A' },
 };
 
 export type Palette = typeof light & typeof PLATE & { scheme: 'light' | 'dark' };

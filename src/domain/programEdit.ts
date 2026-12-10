@@ -58,3 +58,16 @@ export const moveDay = (p: Program, dayId: string, delta: number): Program => {
   const days = move(p.days, dayId, delta);
   return days === p.days ? p : { ...p, days };
 };
+
+/** Déplace un exercice à la position `to` (glisser-déposer) ; renvoie le même programme si rien ne change. */
+export function moveBlockTo(p: Program, dayId: string, blockId: string, to: number): Program {
+  const day = p.days.find((d) => d.id === dayId);
+  const from = day ? day.blocks.findIndex((b) => b.id === blockId) : -1;
+  if (!day || from < 0) return p;
+  const target = Math.max(0, Math.min(day.blocks.length - 1, Math.round(to)));
+  if (target === from) return p;
+  const blocks = [...day.blocks];
+  const [moved] = blocks.splice(from, 1);
+  blocks.splice(target, 0, moved);
+  return mapDay(p, dayId, (d) => ({ ...d, blocks }));
+}

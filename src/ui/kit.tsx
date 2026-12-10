@@ -44,6 +44,10 @@ const WEB_ICON: Record<string, Ion> = {
   star: 'star-outline',
   'star.fill': 'star',
   'person.crop.circle': 'person-circle-outline',
+  'play.fill': 'play',
+  'pause.fill': 'pause',
+  'line.3.horizontal': 'reorder-three-outline',
+  'info.circle': 'information-circle-outline',
 };
 
 /** Icône SF Symbols sur iPhone, Ionicons sur le site, caractère de secours sinon. */
@@ -197,8 +201,8 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const c = useColors();
-  const bg = kind === 'primary' ? c.blue : kind === 'secondary' ? c.fill : 'transparent';
-  const fg = kind === 'primary' ? c.onBlue : kind === 'danger' ? c.redText : kind === 'plain' ? c.blueText : c.ink;
+  const bg = kind === 'primary' ? c.primary : kind === 'secondary' ? c.fill : 'transparent';
+  const fg = kind === 'primary' ? c.onPrimary : kind === 'danger' ? c.redText : kind === 'plain' ? c.primaryText : c.ink;
   return (
     <Pressable
       onPress={onPress}
@@ -364,7 +368,8 @@ export function Empty({ title, text, action }: { title: string; text?: string; a
 }
 
 export const styles = StyleSheet.create({
-  screen: { paddingHorizontal: SPACE.l, flexGrow: 1 },
+  // Sur un grand écran (site sur ordinateur), le contenu reste centré et lisible.
+  screen: { paddingHorizontal: SPACE.l, flexGrow: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'flex-end', marginBottom: SPACE.xl, gap: SPACE.m },
   title: { fontFamily: FONT.display, fontSize: 40, lineHeight: 42 },
   subtitle: { fontSize: 15, marginTop: 2 },

@@ -26,7 +26,7 @@
       "favicon": "./assets/images/favicon.png",
       "name": "Muscu",
       "shortName": "Muscu",
-      "themeColor": "#1E5AA8",
+      "themeColor": "#D7263D",
       "backgroundColor": "#F3F4F1"
     },
     "plugins": [

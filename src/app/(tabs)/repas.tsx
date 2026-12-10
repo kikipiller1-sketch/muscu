@@ -33,18 +33,18 @@ export default function Repas() {
           accessibilityLabel="Scanner un code-barres"
           hitSlop={12}
           style={{ paddingBottom: 6 }}>
-          <Icon name="barcode.viewfinder" size={28} color={c.blueText} glyph="▥" />
+          <Icon name="barcode.viewfinder" size={28} color={c.primaryText} glyph="▥" />
         </Pressable>
       }>
       <View style={styles.dayNav}>
         <Pressable onPress={() => setDay(addDays(day, -1))} hitSlop={12} accessibilityRole="button" accessibilityLabel="Jour précédent" style={styles.arrow}>
-          <Icon name="chevron.left" color={c.blueText} glyph="‹" />
+          <Icon name="chevron.left" color={c.primaryText} glyph="‹" />
         </Pressable>
         <Pressable onPress={() => setDay(today)} accessibilityRole="button" accessibilityLabel="Revenir à aujourd'hui">
           <Text style={{ color: c.ink, fontSize: 17, fontWeight: '600' }}>{formatDayFr(day, today)}</Text>
         </Pressable>
         <Pressable onPress={() => setDay(addDays(day, 1))} hitSlop={12} accessibilityRole="button" accessibilityLabel="Jour suivant" style={styles.arrow}>
-          <Icon name="chevron.right" color={c.blueText} glyph="›" />
+          <Icon name="chevron.right" color={c.primaryText} glyph="›" />
         </Pressable>
       </View>
 
@@ -62,7 +62,7 @@ export default function Repas() {
           </View>
           {!targets ? (
             <Pressable onPress={() => router.push('/profil')} accessibilityRole="button">
-              <Text style={{ color: c.blueText, fontSize: 15 }}>Remplir mon profil pour avoir des objectifs</Text>
+              <Text style={{ color: c.primaryText, fontSize: 15 }}>Remplir mon profil pour avoir des objectifs</Text>
             </Pressable>
           ) : null}
         </View>
@@ -77,7 +77,7 @@ export default function Repas() {
             title={list.length ? `${meal.label} · ${Math.round(kcal)} kcal` : meal.label}
             action={
               <Pressable onPress={() => add(meal.id)} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Ajouter au ${meal.label}`}>
-                <Text style={{ color: c.blueText, fontSize: 15, fontWeight: '600' }}>Ajouter</Text>
+                <Text style={{ color: c.primaryText, fontSize: 15, fontWeight: '600' }}>Ajouter</Text>
               </Pressable>
             }>
             {list.length === 0 ? (

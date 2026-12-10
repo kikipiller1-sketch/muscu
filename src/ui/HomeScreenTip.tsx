@@ -43,7 +43,7 @@ export function HomeScreenTip() {
         }}
         accessibilityRole="button"
         hitSlop={8}>
-        <Text style={{ color: c.blueText, fontSize: 15, fontWeight: '600' }}>J’ai compris</Text>
+        <Text style={{ color: c.primaryText, fontSize: 15, fontWeight: '600' }}>J’ai compris</Text>
       </Pressable>
     </View>
   );

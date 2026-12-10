@@ -70,7 +70,7 @@ export function InsightList({
       ))}
       {more > 0 ? (
         <Pressable onPress={() => router.push('/progres')} accessibilityRole="button" style={[styles.more, { borderTopColor: c.line }]}>
-          <Text style={{ color: c.blueText, fontSize: 15, fontWeight: '600' }}>
+          <Text style={{ color: c.primaryText, fontSize: 15, fontWeight: '600' }}>
             Voir {more === 1 ? 'l’autre conseil' : `les ${more} autres conseils`}
           </Text>
         </Pressable>

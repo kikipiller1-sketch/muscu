@@ -88,7 +88,7 @@ export default function FoodSearch() {
           last={i === list.length - 1}
           right={
             <Pressable onPress={() => quickAdd(f)} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Ajouter ${f.name}, portion habituelle`}>
-              <Icon name="plus.circle.fill" size={28} color={c.blueText} glyph="⊕" />
+              <Icon name="plus.circle.fill" size={28} color={c.primaryText} glyph="⊕" />
             </Pressable>
           }
         />
@@ -120,7 +120,7 @@ export default function FoodSearch() {
             accessibilityRole="button"
             accessibilityLabel="Scanner un code-barres"
             style={[styles.scan, { backgroundColor: c.fill }]}>
-            <Icon name="barcode.viewfinder" size={24} color={c.blueText} glyph="▥" />
+            <Icon name="barcode.viewfinder" size={24} color={c.primaryText} glyph="▥" />
           </Pressable>
         </View>
 
@@ -173,7 +173,7 @@ export default function FoodSearch() {
                         if (await confirm('Supprimer ce repas enregistré ?', m.name, 'Supprimer', true)) useFood.getState().removeSavedMeal(m.id);
                       }}
                       chevron={false}
-                      right={<Icon name="plus.circle.fill" size={28} color={c.blueText} glyph="⊕" />}
+                      right={<Icon name="plus.circle.fill" size={28} color={c.primaryText} glyph="⊕" />}
                       last={i === savedMeals.length - 1}
                     />
                   ))

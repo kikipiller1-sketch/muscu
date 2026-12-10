@@ -56,7 +56,7 @@ export default function DayEditor() {
                       {ex ? ` · ${EQUIPMENT_LABEL[ex.equipment]}` : ''}
                     </Muted>
                   </View>
-                  <Text style={{ color: c.blueText, fontSize: 15 }}>{isOpen ? 'Fermer' : 'Modifier'}</Text>
+                  <Text style={{ color: c.primaryText, fontSize: 15 }}>{isOpen ? 'Fermer' : 'Modifier'}</Text>
                 </Pressable>
                 {isOpen ? (
                   <View style={{ paddingHorizontal: SPACE.l, paddingBottom: SPACE.l, gap: SPACE.xs }}>

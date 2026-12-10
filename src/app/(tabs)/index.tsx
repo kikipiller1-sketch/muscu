@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { dayKey } from '@/domain/dates';
-import { findExercise } from '@/domain/exercises';
 import { mealForHour } from '@/domain/foodLog';
 import { nextDay } from '@/domain/program';
 import { doneSetCount } from '@/domain/session';
@@ -11,15 +10,19 @@ import { useActive } from '@/store/active';
 import { useFood } from '@/store/food';
 import { useHistory } from '@/store/history';
 import { useTargets } from '@/store/profile';
-import { useActiveProgram, usePrograms } from '@/store/programs';
+import { useActiveProgram } from '@/store/programs';
 import { beginSession } from '@/ui/actions';
 import { HomeScreenTip } from '@/ui/HomeScreenTip';
 import { InsightList } from '@/ui/InsightList';
+import { DayExercises } from '@/ui/DayExercises';
 import { Bar, Button, Icon, Muted, Num, Screen, Section } from '@/ui/kit';
 import { Toast, useToast } from '@/ui/Toast';
 import { useInsights } from '@/ui/useInsights';
+import { WeekStrip } from '@/ui/WeekStrip';
 import { FONT, MACRO_COLOR, RADIUS, SPACE, useColors } from '@/ui/theme';
 
+/** Texte secondaire sur fond rouge (contraste AA). */
+const ON_RED_SOFT = '#FFF1F3';
 const WEEKDAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
@@ -28,7 +31,6 @@ export default function Today() {
   const now = new Date();
   const active = useActive((s) => s.session);
   const program = useActiveProgram();
-  const custom = usePrograms((s) => s.customExercises);
   const sessions = useHistory((s) => s.sessions);
   const entries = useFood((s) => s.logs[dayKey(now)]);
   const targets = useTargets();
@@ -51,15 +53,15 @@ export default function Today() {
             hitSlop={12}
             style={{ paddingBottom: 6 }}
           >
-            <Icon name="person.crop.circle" size={28} color={c.blueText} glyph="☺" />
+            <Icon name="person.crop.circle" size={28} color={c.primaryText} glyph="☺" />
           </Pressable>
         }
       >
         {active ? (
-          <View style={[styles.hero, { backgroundColor: c.blue }]}>
-            <Text style={[styles.heroLabel, { color: '#DCE6F5' }]}>Séance en cours</Text>
+          <View style={[styles.hero, { backgroundColor: c.primary }]}>
+            <Text style={[styles.heroLabel, { color: ON_RED_SOFT }]}>Séance en cours</Text>
             <Text style={[styles.heroTitle, { color: '#fff' }]}>{active.name}</Text>
-            <Text style={{ color: '#DCE6F5', marginBottom: SPACE.l }}>
+            <Text style={{ color: ON_RED_SOFT, marginBottom: SPACE.l }}>
               {doneSetCount(active)} série{doneSetCount(active) > 1 ? 's' : ''} faite{doneSetCount(active) > 1 ? 's' : ''}
             </Text>
             <Button label="Reprendre" big kind="secondary" onPress={() => router.push('/seance')} />
@@ -68,12 +70,20 @@ export default function Today() {
           <View style={[styles.hero, { backgroundColor: c.surface }]}>
             <Text style={[styles.heroLabel, { color: c.muted }]}>Prochaine séance · {program.name}</Text>
             <Text style={[styles.heroTitle, { color: c.ink }]}>{day.name}</Text>
-            <Muted style={{ marginBottom: SPACE.l }}>
-              {day.blocks.length === 0
-                ? 'Aucun exercice dans ce jour pour le moment.'
-                : day.blocks.map((b) => findExercise(b.exerciseId, custom)?.name ?? '—').join(', ')}
-            </Muted>
+            {day.blocks.length === 0 ? (
+              <Muted style={{ marginBottom: SPACE.l }}>Aucun exercice dans ce jour pour le moment.</Muted>
+            ) : (
+              <View style={{ marginVertical: SPACE.m }}>
+                <DayExercises day={day} bg={c.fill} />
+              </View>
+            )}
             <Button label="Démarrer la séance" big onPress={() => beginSession(program, day)} />
+            {program.days.length > 1 ? (
+              <View style={{ marginTop: SPACE.l }}>
+                <Text style={[styles.heroLabel, { color: c.muted }]}>Cette semaine</Text>
+                <WeekStrip program={program} onSurface onPressDay={(d) => router.push({ pathname: '/jour', params: { programId: program.id, dayId: d.id } })} />
+              </View>
+            ) : null}
           </View>
         ) : (
           <View style={[styles.hero, { backgroundColor: c.surface }]}>
@@ -110,7 +120,7 @@ export default function Today() {
             <Button
               label="Scanner"
               kind="plain"
-              icon={<Icon name="barcode.viewfinder" color={c.blueText} glyph="▥" />}
+              icon={<Icon name="barcode.viewfinder" color={c.primaryText} glyph="▥" />}
               onPress={() =>
                 router.push({
                   pathname: '/aliment/scan',
@@ -125,7 +135,7 @@ export default function Today() {
             <Button
               label="Ajouter"
               kind="plain"
-              icon={<Icon name="plus" color={c.blueText} glyph="+" />}
+              icon={<Icon name="plus" color={c.primaryText} glyph="+" />}
               onPress={() =>
                 router.push({
                   pathname: '/aliment/recherche',

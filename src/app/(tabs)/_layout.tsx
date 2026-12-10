@@ -3,7 +3,7 @@ import { DynamicColorIOS, Platform } from 'react-native';
 
 import { PLATE } from '@/ui/theme';
 
-const tint = Platform.OS === 'ios' ? DynamicColorIOS({ light: PLATE.blue, dark: '#7FA9E6' }) : PLATE.blue;
+const tint = Platform.OS === 'ios' ? DynamicColorIOS({ light: PLATE.red, dark: '#F0697A' }) : PLATE.red;
 
 export default function TabsLayout() {
   return (

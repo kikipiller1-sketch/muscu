@@ -41,7 +41,7 @@ export function Toast({ message, action, onHide }: { message: string | null; act
             }}
             accessibilityRole="button"
             hitSlop={10}>
-            <Text style={{ color: c.scheme === 'dark' ? c.blue : '#9CC0F2', fontSize: 15, fontWeight: '700' }}>{action.label}</Text>
+            <Text style={{ color: c.scheme === 'dark' ? c.primary : '#FF8A98', fontSize: 15, fontWeight: '700' }}>{action.label}</Text>
           </Pressable>
         ) : null}
       </View>
