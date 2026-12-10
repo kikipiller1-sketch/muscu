@@ -40,7 +40,7 @@ export default function PastSession() {
         <Stat value={`${Math.round(volume).toLocaleString('fr-CH')} kg`} label="soulevés" />
       </View>
       {records.length > 0 ? (
-        <View style={{ backgroundColor: c.red, borderRadius: 14, padding: SPACE.l, marginBottom: SPACE.xl }}>
+        <View style={{ backgroundColor: c.primary, borderRadius: 14, padding: SPACE.l, marginBottom: SPACE.xl }}>
           <Text style={{ color: '#fff', fontSize: 16, fontWeight: '700' }}>Nouveau record</Text>
           <Text style={{ color: '#fff', fontSize: 15, marginTop: 2 }}>{records.map((r) => r.exerciseName).join(', ')}</Text>
         </View>

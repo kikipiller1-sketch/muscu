@@ -1,5 +1,5 @@
 import { emptyProgram } from '../program';
-import { addBlock, addDay, moveBlock, moveDay, removeBlock, removeDay, renameDay, updateBlock } from '../programEdit';
+import { addBlock, addDay, moveBlock, moveBlockTo, moveDay, removeBlock, removeDay, renameDay, updateBlock } from '../programEdit';
 
 const base = () => emptyProgram('P', 2);
 
@@ -45,4 +45,17 @@ test('day operations', () => {
   expect(p.days.map((d) => d.name)).toEqual(['Jour 1', 'Bras', 'Jour 2']);
   p = removeDay(p, p.days[0].id);
   expect(p.days.map((d) => d.name)).toEqual(['Bras', 'Jour 2']);
+});
+
+test('moveBlockTo drops a block at a position, clamped to the list', () => {
+  let p = base();
+  const d = p.days[0].id;
+  p = addBlock(addBlock(addBlock(p, d, 'squat'), d, 'curl-barre'), d, 'leg-extension');
+  const ids = () => p.days[0].blocks.map((b) => b.exerciseId);
+  const [squat, , ext] = p.days[0].blocks.map((b) => b.id);
+  p = moveBlockTo(p, d, squat, 2);
+  expect(ids()).toEqual(['curl-barre', 'leg-extension', 'squat']);
+  p = moveBlockTo(p, d, ext, -5);
+  expect(ids()).toEqual(['leg-extension', 'curl-barre', 'squat']);
+  expect(moveBlockTo(p, d, ext, 0)).toBe(p);
 });

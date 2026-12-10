@@ -27,8 +27,8 @@ export function Choice<T extends string>({
               onPress={() => onChange(k)}
               accessibilityRole="button"
               accessibilityState={{ selected: on }}
-              style={[styles.chip, { backgroundColor: on ? c.blue : c.surface }]}>
-              <Text style={{ color: on ? c.onBlue : c.ink, fontSize: 15 }}>{options[k]}</Text>
+              style={[styles.chip, { backgroundColor: on ? c.primary : c.surface }]}>
+              <Text style={{ color: on ? c.onPrimary : c.ink, fontSize: 15 }}>{options[k]}</Text>
             </Pressable>
           );
         })}

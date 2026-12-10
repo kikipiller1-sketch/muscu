@@ -38,7 +38,7 @@ export default function RootLayout() {
   if (!ready) return null;
 
   const base = c.scheme === 'dark' ? DarkTheme : DefaultTheme;
-  const theme = { ...base, colors: { ...base.colors, background: c.bg, card: c.bg, text: c.ink, primary: c.blueText, border: c.line } };
+  const theme = { ...base, colors: { ...base.colors, background: c.bg, card: c.bg, text: c.ink, primary: c.primaryText, border: c.line } };
 
   return (
     <ThemeProvider value={theme}>
@@ -46,7 +46,7 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerBackTitle: 'Retour',
-          headerTintColor: c.blueText,
+          headerTintColor: c.primaryText,
           headerStyle: { backgroundColor: c.bg },
           headerTitleStyle: { color: c.ink },
           headerShadowVisible: false,
@@ -60,6 +60,7 @@ export default function RootLayout() {
         <Stack.Screen name="exercices" options={{ title: 'Choisir un exercice', presentation: 'modal' }} />
         <Stack.Screen name="exercice-nouveau" options={{ title: 'Nouvel exercice', presentation: 'modal' }} />
         <Stack.Screen name="exercice/[id]" options={{ title: 'Exercice' }} />
+        <Stack.Screen name="fiche/[id]" options={{ title: 'Exercice', presentation: 'modal' }} />
         <Stack.Screen name="seance-passee/[id]" options={{ title: 'Séance' }} />
         <Stack.Screen name="aliment/recherche" options={{ title: 'Ajouter un aliment', presentation: 'modal' }} />
         <Stack.Screen name="aliment/scan" options={{ title: 'Scanner', presentation: 'fullScreenModal', headerShown: false }} />

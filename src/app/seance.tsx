@@ -5,12 +5,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, Vibration, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { findExercise } from '@/domain/exercises';
 import { lastDoneSets } from '@/domain/progression';
 import { addSet, doneSetCount, removeExercise, removeSet, restRemaining, setWeight, updateSet } from '@/domain/session';
 import type { SessionExercise } from '@/domain/types';
 import { useActive } from '@/store/active';
 import { useHistory } from '@/store/history';
+import { usePrograms } from '@/store/programs';
 import { choose, confirm } from '@/ui/dialogs';
+import { ExerciseAnim } from '@/ui/ExerciseAnim';
 import { useNow } from '@/ui/hooks';
 import { Button, formatNumber, formatRest, Icon, Muted, Num, NumberInput } from '@/ui/kit';
 import { FONT, RADIUS, SPACE, useColors } from '@/ui/theme';
@@ -33,6 +36,8 @@ export default function LiveSession() {
   }
 
   const done = doneSetCount(session);
+  // L'exercice en cours (le premier pas terminé) est le seul animé.
+  const current = session.exercises.findIndex((e) => e.sets.length === 0 || e.sets.some((x) => !x.done));
   const total = session.exercises.reduce((n, e) => n + e.sets.length, 0);
   const minutes = Math.floor((now - session.startedAt) / 60000);
 
@@ -61,7 +66,7 @@ export default function LiveSession() {
     <View style={[styles.fill, { backgroundColor: c.bg }]}>
       <View style={[styles.header, { paddingTop: insets.top + SPACE.s, borderBottomColor: c.line, backgroundColor: c.bg }]}>
         <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel="Réduire la séance">
-          <Icon name="chevron.down" size={22} color={c.blueText} glyph="⌄" />
+          <Icon name="chevron.down" size={22} color={c.primaryText} glyph="⌄" />
         </Pressable>
         <View style={{ flex: 1 }}>
           <Text style={[styles.headTitle, { color: c.ink }]} numberOfLines={1}>
@@ -80,7 +85,7 @@ export default function LiveSession() {
         keyboardDismissMode="on-drag"
         automaticallyAdjustKeyboardInsets>
         {session.exercises.map((e, i) => (
-          <ExerciseCard key={e.id} ex={e} index={i} />
+          <ExerciseCard key={e.id} ex={e} index={i} current={i === current} />
         ))}
         {session.exercises.length === 0 ? <Muted style={{ marginBottom: SPACE.l }}>Ajoute un premier exercice pour commencer.</Muted> : null}
         <View style={{ gap: SPACE.s }}>
@@ -94,8 +99,10 @@ export default function LiveSession() {
   );
 }
 
-function ExerciseCard({ ex, index }: { ex: SessionExercise; index: number }) {
+function ExerciseCard({ ex, index, current }: { ex: SessionExercise; index: number; current: boolean }) {
   const c = useColors();
+  const custom = usePrograms((s) => s.customExercises);
+  const exercise = findExercise(ex.exerciseId, custom);
   const edit = useActive((s) => s.edit);
   const validate = useActive((s) => s.validateSet);
   const history = useHistory((s) => s.sessions);
@@ -119,6 +126,15 @@ function ExerciseCard({ ex, index }: { ex: SessionExercise; index: number }) {
   return (
     <View style={[styles.card, { backgroundColor: c.surface }]}>
       <View style={styles.cardHead}>
+        {exercise ? (
+          <Pressable
+            onPress={() => router.push({ pathname: '/fiche/[id]', params: { id: exercise.id } })}
+            accessibilityRole="button"
+            accessibilityLabel={`Voir la fiche : ${exercise.name}`}
+            style={[styles.thumb, { backgroundColor: c.fill }]}>
+            <ExerciseAnim exercise={exercise} width={current ? 84 : 60} still={!current} bg={c.fill} />
+          </Pressable>
+        ) : null}
         <View style={{ flex: 1 }}>
           <Text style={[styles.exName, { color: allDone ? c.muted : c.ink }]}>{ex.exerciseName}</Text>
           <Muted>
@@ -126,7 +142,7 @@ function ExerciseCard({ ex, index }: { ex: SessionExercise; index: number }) {
           </Muted>
         </View>
         <Pressable onPress={menu} hitSlop={12} accessibilityRole="button" accessibilityLabel={`Options pour ${ex.exerciseName}`}>
-          <Icon name="ellipsis.circle" size={24} color={c.blueText} glyph="⋯" />
+          <Icon name="ellipsis.circle" size={24} color={c.primaryText} glyph="⋯" />
         </Pressable>
       </View>
 
@@ -143,8 +159,8 @@ function ExerciseCard({ ex, index }: { ex: SessionExercise; index: number }) {
         </View>
       ) : null}
       {ex.increase ? (
-        <View style={[styles.badge, { backgroundColor: c.red }]}>
-          <Text style={styles.badgeText}>
+        <View style={[styles.badge, { backgroundColor: c.primaryTint }]}>
+          <Text style={[styles.badgeText, { color: c.primaryText }]}>
             Toutes tes séries étaient au maximum la dernière fois : +{formatNumber(ex.increase)} kg proposés
           </Text>
         </View>
@@ -252,6 +268,7 @@ const styles = StyleSheet.create({
   cardHead: { flexDirection: 'row', alignItems: 'flex-start', gap: SPACE.m, marginBottom: SPACE.s },
   exName: { fontSize: 18, fontWeight: '600', lineHeight: 23 },
   webMenu: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s, marginBottom: SPACE.s },
+  thumb: { borderRadius: RADIUS.control, padding: 2 },
   badge: { borderRadius: RADIUS.control, paddingHorizontal: SPACE.m, paddingVertical: SPACE.s, marginBottom: SPACE.s },
   badgeText: { color: '#fff', fontSize: 14, fontWeight: '600' },
   setHead: { flexDirection: 'row', alignItems: 'center', marginTop: SPACE.xs, marginBottom: SPACE.xs },

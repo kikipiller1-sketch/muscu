@@ -39,8 +39,8 @@ function TabButton({ children, isFocused, icon, ref: _ref, ...props }: TabTrigge
   const c = useColors();
   return (
     <Pressable {...props} style={styles.item}>
-      <Ionicons name={icon} size={22} color={isFocused ? c.blueText : c.muted} />
-      <Text style={{ color: isFocused ? c.blueText : c.muted, fontSize: 11, fontWeight: isFocused ? '700' : '500' }}>{children}</Text>
+      <Ionicons name={icon} size={22} color={isFocused ? c.primaryText : c.muted} />
+      <Text style={{ color: isFocused ? c.primaryText : c.muted, fontSize: 11, fontWeight: isFocused ? '700' : '500' }}>{children}</Text>
     </Pressable>
   );
 }

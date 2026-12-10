@@ -47,7 +47,7 @@ export default function FoodDetail() {
           title: '',
           headerRight: () => (
             <Pressable onPress={() => useFood.getState().toggleFavorite(food)} hitSlop={10} accessibilityRole="button" accessibilityLabel={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}>
-              <Icon name={fav ? 'star.fill' : 'star'} size={24} color={fav ? c.yellow : c.blueText} glyph={fav ? '★' : '☆'} />
+              <Icon name={fav ? 'star.fill' : 'star'} size={24} color={fav ? c.yellow : c.primaryText} glyph={fav ? '★' : '☆'} />
             </Pressable>
           ),
         }}
@@ -65,8 +65,8 @@ export default function FoodDetail() {
           </View>
           <View style={styles.chips}>
             {portions.map((p) => (
-              <Pressable key={p} onPress={() => setGrams(p)} accessibilityRole="button" style={[styles.chip, { backgroundColor: p === grams ? c.blue : c.fill }]}>
-                <Text style={{ color: p === grams ? c.onBlue : c.ink, fontSize: 15 }}>
+              <Pressable key={p} onPress={() => setGrams(p)} accessibilityRole="button" style={[styles.chip, { backgroundColor: p === grams ? c.primary : c.fill }]}>
+                <Text style={{ color: p === grams ? c.onPrimary : c.ink, fontSize: 15 }}>
                   {p === food.servingG ? `1 portion (${p} g)` : `${p} g`}
                 </Text>
               </Pressable>
