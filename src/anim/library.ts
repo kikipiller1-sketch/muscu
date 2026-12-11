@@ -623,6 +623,71 @@ const RUSSIAN_TWIST: FrontAnim = {
   gear: (j) => plate(j.wristR, 8),
 };
 
+
+// ——— Exercices ajoutés ———
+
+const BENCH_DIPS: SideAnim = {
+  view: 'side',
+  scene: bench(24, 72, 108),
+  at: kf({ hip: [66, 103], torso: -90, foot: [116, GY], hand: [62, 104] }, { hip: [68, 126], torso: -90, foot: [116, GY], hand: [62, 104] }),
+};
+
+const GLUTE_BRIDGE: SideAnim = {
+  view: 'side',
+  at: (u) => {
+    const S: Pt = [50, 140];
+    const a = lerp(0, -28, u);
+    return { hip: along(S, a, 46), torso: a + 180, head: 180, foot: [122, GY], hand: { angles: [a - 4, a + 4] } };
+  },
+};
+
+const PLANK: SideAnim = {
+  view: 'side',
+  at: (u) => {
+    const ankle: Pt = [34, 139];
+    const t = lerp(-12, -14, u);
+    return { hip: along(ankle, t, 70), torso: t, foot: ankle, toe: 75, hand: { angles: [89 - t - 12, 0] } };
+  },
+};
+
+const REVERSE_CRUNCH: SideAnim = {
+  view: 'side',
+  at: kf(
+    { hip: [92, 141], torso: 180, foot: { angles: [-60, 0] }, toe: -30, hand: { angles: [-4, 4] } },
+    { hip: [88, 136], torso: 182, foot: { angles: [-110, -10] }, toe: -30, hand: { angles: [-4, 4] } },
+  ),
+};
+
+const LYING_LEG_RAISE: SideAnim = {
+  view: 'side',
+  at: kf({ hip: [92, 141], torso: 180, foot: { angles: [-2, -2] }, toe: -80, hand: { angles: [-4, 4] } }, { hip: [92, 141], torso: 180, foot: { angles: [-88, -88] }, toe: -170, hand: { angles: [-4, 4] } }),
+};
+
+const SUMO_SQUAT: SideAnim = {
+  view: 'side',
+  at: kf({ hip: [90, 79], torso: -88, foot: [94, GY], hand: { fromShoulder: [2, 44] } }, { hip: [76, 112], torso: -76, foot: [94, GY], hand: { fromShoulder: [2, 40] } }),
+  gear: (j) => kettlebell(j.wrist),
+};
+
+const INVERTED_ROW: SideAnim = {
+  view: 'side',
+  scene: [line([160, 52], [160, FLOOR], 5, 'frame'), line([120, 52], [162, 52], 4, 'gear')],
+  at: (u) => {
+    const ankle: Pt = [40, 139];
+    const t = lerp(-25, -32, u);
+    return { hip: along(ankle, t, 70), torso: t, foot: ankle, toe: -60, hand: [146, 52] };
+  },
+};
+
+const DB_PULLOVER: SideAnim = {
+  view: 'side',
+  scene: FLAT_BENCH,
+  at: kf({ ...FLAT, hand: { angles: [-88, -90] } }, { ...FLAT, hand: { angles: [-170, -172] } }),
+  gear: held('halteres'),
+};
+
+const ADDUCTORS: FrontAnim = { ...ABDUCTORS, at: (u) => ABDUCTORS.at(1 - u) };
+
 // ——— Catalogue ———
 
 export const ANIMS: Record<string, Anim> = {
@@ -718,4 +783,18 @@ export const ANIMS: Record<string, Anim> = {
   'releve-genoux-chaise': CAPTAINS_CHAIR,
   'roue-abdos': AB_WHEEL,
   'rotation-russe': RUSSIAN_TWIST,
+
+  'pompes-diamant': PUSHUP,
+  'pull-over-haltere': DB_PULLOVER,
+  'souleve-de-terre-sumo': DEADLIFT,
+  'rowing-inverse': INVERTED_ROW,
+  'dips-banc': BENCH_DIPS,
+  'fentes-arriere': LUNGE,
+  'fentes-marchees': LUNGE,
+  'squat-sumo': SUMO_SQUAT,
+  'pont-fessier': GLUTE_BRIDGE,
+  adducteurs: ADDUCTORS,
+  planche: PLANK,
+  'crunch-inverse': REVERSE_CRUNCH,
+  'releve-jambes-sol': LYING_LEG_RAISE,
 };
