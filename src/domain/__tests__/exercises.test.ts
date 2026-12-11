@@ -1,9 +1,9 @@
 import { EXERCISES, findExercise, MUSCLE_LABEL, normalize } from '../exercises';
 import type { Exercise, Muscle } from '../types';
 
-test('library has about 80 exercises with unique ids', () => {
-  expect(EXERCISES.length).toBeGreaterThanOrEqual(75);
-  expect(EXERCISES.length).toBeLessThanOrEqual(90);
+test('library has 90 to 120 exercises with unique ids', () => {
+  expect(EXERCISES.length).toBeGreaterThanOrEqual(90);
+  expect(EXERCISES.length).toBeLessThanOrEqual(120);
   expect(new Set(EXERCISES.map((e) => e.id)).size).toBe(EXERCISES.length);
 });
 

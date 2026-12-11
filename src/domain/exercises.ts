@@ -38,6 +38,8 @@ const ROWS: Row[] = [
   ['ecarte-halteres', 'Écarté couché (haltères)', 'pectoraux', 'halteres', false],
   ['ecarte-poulie', 'Écarté à la poulie (vis-à-vis)', 'pectoraux', 'poulie', false],
   ['pec-deck', 'Pec deck (butterfly)', 'pectoraux', 'machine', false],
+  ['pompes-diamant', 'Pompes diamant', 'triceps', 'poids-du-corps', true],
+  ['pull-over-haltere', 'Pull-over (haltère)', 'pectoraux', 'halteres', false],
   // Dos
   ['tractions', 'Tractions pronation', 'dos', 'poids-du-corps', true],
   ['tractions-supination', 'Tractions supination', 'dos', 'poids-du-corps', true],
@@ -49,6 +51,8 @@ const ROWS: Row[] = [
   ['rowing-machine', 'Rowing assis (machine)', 'dos', 'machine', true],
   ['rowing-t-bar', 'Rowing T-bar', 'dos', 'barre', true],
   ['souleve-de-terre', 'Soulevé de terre (barre)', 'dos', 'barre', true],
+  ['souleve-de-terre-sumo', 'Soulevé de terre sumo (barre)', 'dos', 'barre', true],
+  ['rowing-inverse', 'Rowing inversé', 'dos', 'poids-du-corps', true],
   ['pull-over-poulie', 'Pull-over à la poulie', 'dos', 'poulie', false],
   ['shrug-halteres', 'Shrugs (haltères)', 'dos', 'halteres', false],
   ['hyperextensions', 'Extensions lombaires', 'dos', 'poids-du-corps', false],
@@ -82,6 +86,7 @@ const ROWS: Row[] = [
   ['extension-nuque-haltere', 'Extension nuque (haltère)', 'triceps', 'halteres', false],
   ['extension-nuque-poulie', 'Extension au-dessus de la tête (poulie)', 'triceps', 'poulie', false],
   ['kickback', 'Kickback (haltère)', 'triceps', 'halteres', false],
+  ['dips-banc', 'Dips sur banc', 'triceps', 'poids-du-corps', true],
   // Avant-bras
   ['curl-poignets', 'Curl poignets (barre)', 'avant-bras', 'barre', false],
   ['curl-poignets-inverse', 'Curl poignets inversé (barre)', 'avant-bras', 'barre', false],
@@ -95,6 +100,9 @@ const ROWS: Row[] = [
   ['goblet-squat', 'Goblet squat (kettlebell)', 'quadriceps', 'kettlebell', true],
   ['montees-banc', 'Montées sur banc (haltères)', 'quadriceps', 'halteres', true],
   ['leg-extension', 'Leg extension (machine)', 'quadriceps', 'machine', false],
+  ['fentes-arriere', 'Fentes arrière (haltères)', 'quadriceps', 'halteres', true],
+  ['fentes-marchees', 'Fentes marchées (haltères)', 'quadriceps', 'halteres', true],
+  ['squat-sumo', 'Squat sumo (kettlebell)', 'quadriceps', 'kettlebell', true],
   // Ischio-jambiers
   ['souleve-roumain', 'Soulevé de terre roumain (barre)', 'ischios', 'barre', true],
   ['souleve-roumain-halteres', 'Soulevé de terre roumain (haltères)', 'ischios', 'halteres', true],
@@ -108,6 +116,8 @@ const ROWS: Row[] = [
   ['kettlebell-swing', 'Kettlebell swing', 'fessiers', 'kettlebell', true],
   ['abducteurs', 'Abducteurs (machine)', 'fessiers', 'machine', false],
   ['extension-hanche-poulie', 'Extension de hanche à la poulie', 'fessiers', 'poulie', false],
+  ['pont-fessier', 'Pont fessier', 'fessiers', 'poids-du-corps', false],
+  ['adducteurs', 'Adducteurs (machine)', 'fessiers', 'machine', false],
   // Mollets
   ['mollets-debout', 'Mollets debout (machine)', 'mollets', 'machine', false],
   ['mollets-assis', 'Mollets assis (machine)', 'mollets', 'machine', false],
@@ -119,6 +129,9 @@ const ROWS: Row[] = [
   ['releve-genoux-chaise', 'Relevé de genoux (chaise romaine)', 'abdos', 'poids-du-corps', false],
   ['roue-abdos', 'Roue abdominale', 'abdos', 'poids-du-corps', false],
   ['rotation-russe', 'Rotation russe', 'abdos', 'poids-du-corps', false],
+  ['planche', 'Planche (gainage)', 'abdos', 'poids-du-corps', false],
+  ['crunch-inverse', 'Crunch inversé', 'abdos', 'poids-du-corps', false],
+  ['releve-jambes-sol', 'Relevé de jambes au sol', 'abdos', 'poids-du-corps', false],
 ];
 
 export const EXERCISES: Exercise[] = ROWS.map(([id, name, muscle, equipment, compound]) => ({ id, name, muscle, equipment, compound }));
